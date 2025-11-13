@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html;charset=utf-8" >
+            <title>Project 1</title>
+            
+            <script type="text/javascript" src="../Common/webgl-utils.js"></script>
+            <script type="text/javascript" src="../Common/initShaders.js"></script>
+            <script type="text/javascript" src="../Common/MV.js"></script>
+            <script type="text/javascript" src="./project1.js"></script>
+            
+            <script id="vertex-shader-rect1" type="x-shader/x-vertex">
+                attribute vec4 myPosition;
+                uniform float rectX;
+                
+                void main() {
+                    gl_Position = vec4(myPosition.x + rectX, myPosition.y, 0.0, 1.0);
+                    gl_PointSize = 1.0;
+                }
+            </script>                
+            
+            <script id="fragment-shader-rect1" type="x-shader/x-fragment">
+            void main() {
+                gl_FragColor = vec4(0.0, 1.0, 1.0, 1.0);
+            }
+            </script>
+
+            <script id="vertex-shader-rect2" type="x-shader/x-vertex">
+                attribute vec4 myPosition;
+                void main() {
+                    gl_Position = myPosition;
+                    gl_PointSize = 1.0;
+                }
+                </script>
+                
+                <script id="fragment-shader-rect2" type="x-shader/x-fragment">
+                void main() {
+                    gl_FragColor = vec4(0.40, 0.0, 0.0, 1.0);
+                }
+            </script>
+
+            <script id="vertex-shader-rect3" type="x-shader/x-vertex">
+                attribute vec4 myPosition;
+                void main() {
+                    gl_Position = myPosition;
+                    gl_PointSize = 1.0;
+                }
+                </script>
+                
+                <script id="fragment-shader-rect3" type="x-shader/x-fragment">
+                void main() {
+                    gl_FragColor = vec4(0.20, 0.0, 0.0, 1.0);
+                }
+            </script>
+
+            <script id="vertex-shader-rect4" type="x-shader/x-vertex">
+                attribute vec4 myPosition;
+                void main() {
+                    gl_Position = myPosition;
+                    gl_PointSize = 1.0;
+                }
+                </script>
+                
+                <script id="fragment-shader-rect4" type="x-shader/x-fragment">
+                void main() {
+                    gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+                }
+            </script>
+
+            <script id="vertex-shader-cr" type="x-shader/x-vertex">
+                attribute vec4 myPosition;
+                void main() {
+                    gl_Position = myPosition;
+                    gl_PointSize = 1.0;
+                }
+                </script>
+                
+                <script id="fragment-shader-cr" type="x-shader/x-fragment">
+                void main() {
+                    gl_FragColor = vec4(1.0, 1.0, 0.0, 1.0);
+                }
+            </script>
+ 
+    <!-- Add CSS style for positioning -->
+    <style>
+        #container {
+            display: flex;
+            align-items: center;
+        }
+
+        #gl-canvas {
+            margin-right: 10px; /* Add some space between canvas and text */
+        }
+    </style>
+</head>
+
+<body onload="init()" onkeydown="handleKeyPress(event)">
+    <!-- Create a container for canvas and text -->
+    <div id="container">
+        <canvas id="gl-canvas" width="512" height="512"></canvas>
+        <div>
+            <!-- Use a <span> element to display the result of checkWin() -->
+            <div id="win-text"><span id="win-result"></span></div>
+            <div id="points-text">Points: <span id="points-result"></span></div>
+        </div>
+    </div>
+
+    <script>
+        // Call the checkWin() function and update the content of the "win-result" span
+        var winResult = document.getElementById("win-result");
+        var pointsResult = document.getElementById("points-result");
+
+        var displayP = printPoints();
+        pointsResult.textContent = displayP; // Display Points
+
+        var result = checkWin();
+        winResult.textContent = result;
+    </script>
+</body>
+</html>
